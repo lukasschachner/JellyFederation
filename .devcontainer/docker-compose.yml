@@ -16,7 +16,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    image: postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
     restart: unless-stopped
     environment:
       POSTGRES_DB: jellyfederation
@@ -34,7 +34,7 @@ services:
 
   adminer:
     profiles: ["db-tools", "full-stack"]
-    image: adminer:5-standalone@sha256:e3a6b4942dd088a29cc8bbce22553429247c5c2b30b07d856ae49012b5c84a5b
+    image: adminer:5-standalone@sha256:8f46ca4ff096b62b3ae96488b9ada84fed5e4cf9852bc98b47ddbbcf0c9e2671
     restart: unless-stopped
     ports:
       - "8080:8080"
@@ -44,7 +44,7 @@ services:
 
   lgtm:
     profiles: ["observability", "full-stack"]
-    image: grafana/otel-lgtm:latest@sha256:2de1094c593c671cbfca878a28ffcd7e46ff5e32f2ce966c0cf33003f6cf4266
+    image: grafana/otel-lgtm:latest@sha256:6e5adca86c16a083ab3b0b64a2b023e0edf2ab4aafd2135482fabc2e0e443de2
     restart: unless-stopped
     ports:
       - "3000:3000"
